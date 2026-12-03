@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --color-inverse-on-surface: #fafafa;
+  --color-on-primary-fixed: #241d61;
+  --color-on-tertiary-fixed: #002113;
+  --color-surface-container-highest: #e8e8e8;
+  --color-tertiary: #007a4c;
+  --color-primary-container: #4e46dd;
+  --color-primary: #625bf6;
+  --color-on-error-container: #cf1322;
+  --color-error-container: #fff1f0;
+  --color-tertiary-container: #007a4c;
+  --color-error: #ff3141;
+  --color-on-secondary-container: #004666;
+  --color-surface-tint: #625bf6;
+  --color-on-surface: #262626;
+  --color-surface-container-high: #f0f0f0;
+  --color-outline: #d9d9d9;
+  --color-secondary-container: #e6fffb;
+  --color-tertiary-fixed-dim: #4edea3;
+  --color-surface-container-low: #fafafa;
+  --color-primary-fixed: #eeedff;
+  --color-surface: #f7f7ff;
+  --color-outline-variant: #eeeeee;
+  --color-on-secondary-fixed: #001e2f;
+  --color-on-tertiary-container: #ffffff;
+  --color-inverse-primary: #c9c6ff;
+  --color-secondary-fixed: #e6fffb;
+  --color-surface-variant: #f0f0f7;
+  --color-surface-dim: #e6e5f0;
+  --color-surface-bright: #ffffff;
+  --color-on-primary-container: #ffffff;
+  --color-on-secondary-fixed-variant: #004c6e;
+  --color-secondary: #13c2c2;
+  --color-on-surface-variant: #666666;
+  --color-on-error: #ffffff;
+  --color-on-primary-fixed-variant: #4e46dd;
+  --color-background: #f7f7ff;
+  --color-on-tertiary-fixed-variant: #005236;
+  --color-on-tertiary: #ffffff;
+  --color-on-primary: #ffffff;
+  --color-on-background: #262626;
+  --color-inverse-surface: #434343;
+  --color-surface-container: #f0f0f0;
+  --color-surface-container-lowest: #ffffff;
+  --color-secondary-fixed-dim: #87e8de;
+  --color-primary-fixed-dim: #c9c6ff;
+  --color-on-secondary: #ffffff;
+  --color-tertiary-fixed: #e6fff6;
+
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 24px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Lora", Georgia, serif;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    overscroll-behavior: none;
+  }
+
+  html {
+    min-height: 100%;
+  }
+
+  body,
+  #root {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-primary) 70%, transparent);
+    outline-offset: 2px;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pt-app-header {
+  padding-top: calc(5rem + env(safe-area-inset-top, 0px));
+}
+
+.pb-app-nav {
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  .pt-app-header {
+    padding-top: calc(6rem + env(safe-area-inset-top, 0px));
+  }
+
+  .pb-app-nav {
+    padding-bottom: 3rem;
+  }
+}
+
+.auth-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.auth-screen input:not([type="checkbox"]) {
+  font-size: 16px;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  user-select: none;
+}
+
+.material-symbols-outlined.filled {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+@keyframes light-tab-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.light-tab-enter {
+  animation: light-tab-enter 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq {
+  transform-origin: bottom;
+  animation: eq-bounce 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
